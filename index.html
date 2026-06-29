@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Memories ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+            font-family: 'Georgia', serif;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        /* Ambient Hearts Container */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 1;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #d63031;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        p.subtitle {
+            font-style: italic;
+            color: #636e72;
+            font-size: 1.1rem;
+        }
+
+        /* Music Bar Control */
+        .music-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 12px 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1;
+            border: 1px solid rgba(255, 179, 186, 0.3);
+        }
+
+        .play-btn {
+            background-color: #d63031;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            background-color: #e17055;
+        }
+
+        .music-info {
+            font-size: 0.95rem;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        /* Polaroid Album Grid */
+        .album-grid {
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            justify-items: center;
+            z-index: 1;
+            margin-bottom: 50px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 25px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border: 1px solid #f1f2f6;
+            border-radius: 2px;
+        }
+
+        .caption {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.05rem;
+            color: #4a4a4a;
+            font-weight: 500;
+        }
+
+        /* Random layout rotations for real scrapbook look */
+        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:nth-child(3n) { transform: rotate(1.5deg); }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        /* Message Box */
+        .note-box {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            border-left: 5px solid #d63031;
+            text-align: left;
+            z-index: 1;
+            line-height: 1.6;
+        }
+
+        /* Floating Heart Elements */
+        .heart {
+            position: absolute;
+            color: #ff7675;
+            font-size: 20px;
+            animation: floatUp 4s linear infinite;
+            bottom: -50px;
+            opacity: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0.8; }
+            100% { transform: translateY(-105vh) translateX(80px); opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .album-grid { gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="static/lover.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hearts-container" id="hearts-box"></div>
+
+    <div class="header">
+        <h1>A rollercoaster emotions of my JEM ❤️</h1>
+        <p class="subtitle">A little collection of my favorite memories</p>
+    </div>
+
+    <div class="music-card">
+        <button class="play-btn" id="play-button" onclick="toggleMusic()">▶</button>
+        <div class="music-info" id="music-status">Click play to hear our song 🎵</div>
+    </div>
+
+    <div class="album-grid">
+        
+        <div class="polaroid">
+            <img src="static/pic1.jpg" alt="Memory 1">
+            <div class="caption">talented jemii ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic2.jpg" alt="Memory 2">
+            <div class="caption">your beautiful smile 😍</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic3.jpg" alt="Memory 3">
+            <div class="caption">crying jem 🌹</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic4.jpg" alt="Memory 4">
+            <div class="caption">gangsta jem 😂❤️</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic5.jpg" alt="Memory 5">
+            <div class="caption">nagtutuping jem ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic6.jpg" alt="Memory 6">
+            <div class="caption">confused jemii ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic7.jpg" alt="Memory 7">
+            <div class="caption">bampayr right ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic8.jpg" alt="Memory 8">
+            <div class="caption">pooping jem ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic9.jpg" alt="Memory 9">
+            <div class="caption">a lover boy upin ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic10.jpg" alt="Memory 10">
+            <div class="caption">jem being jem ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic11.jpg" alt="Memory 11">
+            <div class="caption">cutie patootie ✨</div>
+        </div>
+
+        <div class="polaroid">
+            <img src="static/pic12.jpg" alt="Memory 12">
+            <div class="caption">drunk jemmi ✨</div>
+        </div>
+        
+
+    </div>
+
+    <div class="note-box">
+        <p><strong>To my favorite person,</strong></p>
+        <p style="margin-top: 10px;">
+            Every single picture here holds a tiny piece of my heart. Thank you for making my life so incredibly bright, beautiful, and full of melodies. AHAHAHAHAAHHAHAHH I love you!
+        </p>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const playBtn = document.getElementById('play-button');
+        const statusText = document.getElementById('music-status');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play()
+                    .then(() => {
+                        playBtn.innerHTML = "⏸";
+                        statusText.innerHTML = "Playing our favorite track... 🎧💝";
+                    })
+                    .catch(err => {
+                        console.log("Audio play gesture required.");
+                    });
+            } else {
+                audio.pause();
+                playBtn.innerHTML = "▶";
+                statusText.innerHTML = "Music paused";
+            }
+        }
+
+        // Script to handle ambient floating heart elements
+        const heartsBox = document.getElementById('hearts-box');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+            heartsBox.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
